@@ -7,6 +7,7 @@ import { Logo } from '../Logo'
 const LINKS = [
   { href: '/approach', label: 'How we work' },
   { href: '/desk', label: 'The desk' },
+  { href: '/people', label: 'Team' },
   { href: '/about', label: 'About' },
 ]
 
@@ -59,11 +60,12 @@ export function SiteChrome({
           <div>
             <h2>The agency</h2>
             <Link href="/approach">How we work</Link>
+            <Link href="/people">Team</Link>
             <Link href="/about">About Vertrix</Link>
             <Link href="/desk">What the desk holds</Link>
           </div>
           <div>
-            <h2>The team</h2>
+            <h2>The desk</h2>
             <Link href={signedIn ? '/account' : '/login'}>{signedIn ? 'Account' : 'Sign in'}</Link>
             <Link href={signedIn ? '/' : '/login'}>Calendar</Link>
             <Link href={signedIn ? '/results' : '/login'}>Results</Link>

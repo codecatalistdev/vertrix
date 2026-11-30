@@ -98,7 +98,7 @@ function MonthGrid({
                     }}
                   >
                     <span className="month-chip-time">{formatClock(range.start, CET_ZONE)}</span>
-                    <span className="month-chip-title">{interview.step ? `${stepLabel(interview.step)} · ` : ''}{interview.candidateName.trim() || interview.title}</span>
+                    <span className="month-chip-title">{interview.title || interview.candidateName.trim() || 'Interview'}</span>
                     {result ? <span className={`result-mark result-${interview.status}`}>{result}</span> : null}
                   </button>
                 )
@@ -543,13 +543,13 @@ function CalendarBoard() {
                         tabIndex={0}
                         style={{
                           top: (interview.startMinutes / 60) * HOUR + 1,
-                          height: Math.max((interview.durationMinutes / 60) * HOUR - 3, 18),
+                          height: Math.max((interview.durationMinutes / 60) * HOUR - 3, 28),
                           left: `calc(${spot.col} * (100% / ${spot.cols}) + 3px)`,
                           width: `calc(100% / ${spot.cols} - 6px)`,
                           background: hexToRgba(interview.color, 0.24),
                           ['--event-color' as string]: interview.color,
                         }}
-                        title={`${interview.candidateName.trim() || interview.title}${interview.candidateName.trim() && interview.candidateName.trim() !== interview.title ? `\n${interview.title}` : ''}\n${cet}\n${est}\n${interview.interviewerName}`}
+                        title={`${interview.title}${interview.candidateName.trim() ? `\n${interview.candidateName.trim()}` : ''}\n${cet}\n${est}\n${interview.interviewerName}`}
                         onPointerDown={(event) => event.stopPropagation()}
                         onClick={() => setDraft(editDraft(interview))}
                         onKeyDown={(event) => {
@@ -557,8 +557,14 @@ function CalendarBoard() {
                         }}
                       >
                         <div className="event-time">{cet}{result ? <span className={`result-mark result-${interview.status}`}> · {result}</span> : null}</div>
-                        <div className="event-title">{interview.step ? `${stepLabel(interview.step)} · ` : ''}{interview.candidateName.trim() || interview.title}</div>
-                        {interview.durationMinutes >= 45 ? <div className="event-meta">{interview.interviewerName}</div> : null}
+                        <div className="event-title">{interview.title || interview.candidateName.trim() || 'Interview'}</div>
+                        {interview.durationMinutes >= 30 ? (
+                          <div className="event-meta">
+                            {interview.step ? `${stepLabel(interview.step)} · ` : ''}
+                            {interview.candidateName.trim() ? `${interview.candidateName.trim()} · ` : ''}
+                            {interview.interviewerName}
+                          </div>
+                        ) : null}
                         {showRoom ? (
                           <button
                             className="event-room"

@@ -13,6 +13,60 @@ import { useCurrentUser, useToast } from './AppShell'
 import { useDeskData } from './DeskData'
 import { IconClose } from './icons'
 
+function LinkField({
+  label,
+  value,
+  disabled,
+  onChange,
+}: {
+  label: string
+  value: string
+  disabled?: boolean
+  onChange: (value: string) => void
+}) {
+  const href = safeHref(value)
+  const toast = useToast()
+
+  async function copyLink() {
+    if (!href) return
+    try {
+      await navigator.clipboard.writeText(href)
+      toast('Link copied')
+    } catch {
+      toast('Could not copy the link.')
+    }
+  }
+
+  return (
+    <label className="field">
+      <span className="field-label">{label}</span>
+      <div className="link-field">
+        <input
+          className="input"
+          value={value}
+          disabled={disabled}
+          placeholder="https://"
+          onChange={(event) => onChange(event.target.value)}
+        />
+        <div className="link-field-actions">
+          <button className="btn btn-ghost" type="button" disabled={!href} onClick={() => void copyLink()}>
+            Copy
+          </button>
+          {href ? (
+            <a className="btn btn-ghost" href={href} target="_blank" rel="noreferrer">
+              Open
+            </a>
+          ) : (
+            <button className="btn btn-ghost" type="button" disabled>
+              Open
+            </button>
+          )}
+        </div>
+      </div>
+    </label>
+  )
+}
+
 export type Draft = {
   id?: string
   title: string
@@ -161,7 +215,7 @@ export function InterviewSheet({
             note: draft.note,
           }
         : {
-            realMeetingLink: draft.realMeetingLink,
+            supportMeetingLink: draft.supportMeetingLink,
             note: draft.note,
           }
       const saved = draft.id
@@ -409,14 +463,23 @@ export function InterviewSheet({
                 <strong>{readout?.est ?? '—'}</strong>
               </div>
             </div>
-            <label className="field">
-              <span className="field-label">Real meeting link</span>
-              <input className="input" value={draft.realMeetingLink} placeholder="https://" onChange={(event) => patch({ realMeetingLink: event.target.value })} />
-            </label>
-            <label className="field">
-              <span className="field-label">Job description</span>
-              <input className="input" value={draft.jdLink} disabled={!canManage} placeholder="https://" onChange={(event) => patch({ jdLink: event.target.value })} />
-            </label>
+            <LinkField
+              label="Real meeting link"
+              value={draft.realMeetingLink}
+              disabled={!canManage}
+              onChange={(value) => patch({ realMeetingLink: value })}
+            />
+            <LinkField
+              label="Support meeting link"
+              value={draft.supportMeetingLink}
+              onChange={(value) => patch({ supportMeetingLink: value })}
+            />
+            <LinkField
+              label="Job description"
+              value={draft.jdLink}
+              disabled={!canManage}
+              onChange={(value) => patch({ jdLink: value })}
+            />
             <div className="field span-2">
               <span className="field-label">Resume</span>
               {canManage ? (
@@ -464,12 +527,6 @@ export function InterviewSheet({
               <textarea className="textarea" value={draft.note} onChange={(event) => patch({ note: event.target.value })} />
             </label>
           </div>
-          {(safeHref(draft.realMeetingLink) || safeHref(draft.jdLink)) ? (
-            <p suppressHydrationWarning className="help" style={{ marginTop: 12 }}>
-              {safeHref(draft.realMeetingLink) ? <a className="open-link" href={safeHref(draft.realMeetingLink)!} target="_blank" rel="noreferrer">Open real meeting</a> : null}
-              {safeHref(draft.jdLink) ? <a className="open-link" href={safeHref(draft.jdLink)!} target="_blank" rel="noreferrer">{safeHref(draft.realMeetingLink) ? ' · ' : ''}Open job description</a> : null}
-            </p>
-          ) : null}
           {canManage && people.length === 0 ? (
             <p suppressHydrationWarning className="help" style={{ marginTop: 12 }}>
               {user.role === 'admin'

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
 const SESSION_COOKIE = 'Vertrix_session'
-const OPEN = new Set(['/', '/login', '/about', '/approach', '/desk'])
+const OPEN = new Set(['/', '/login', '/about', '/approach', '/desk', '/people'])
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
@@ -14,5 +14,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/', '/login', '/about', '/approach', '/desk', '/dashboard/:path*', '/team/:path*', '/account/:path*', '/interviews/:path*', '/results/:path*'],
+  matcher: ['/', '/login', '/about', '/approach', '/desk', '/people', '/dashboard/:path*', '/team/:path*', '/account/:path*', '/interviews/:path*', '/results/:path*'],
 }

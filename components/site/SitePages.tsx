@@ -173,3 +173,95 @@ export function AboutPage() {
     </main>
   )
 }
+
+const LEADERSHIP = [
+  {
+    name: 'Elena Marchetti',
+    role: 'Head of Interview Operations',
+    focus: 'Keeps every remote role on the week, with CET leading and EST beside it.',
+    image: '/site/team/ops-lead.jpg',
+  },
+  {
+    name: 'Marcus Hale',
+    role: 'Director of Proxy Interviewing',
+    focus: 'Trains the people who sit the call and keeps the stage result clean after it.',
+    image: '/site/team/interview-lead.jpg',
+  },
+  {
+    name: 'Aisha Okonkwo',
+    role: 'Lead Proxy Interviewer',
+    focus: 'Takes engineering and product rounds and leaves intro through offer on the record.',
+    image: '/site/team/proxy-lead.jpg',
+  },
+  {
+    name: 'Rohan Mehta',
+    role: 'Product & Desk Lead',
+    focus: 'Builds the calendar, the room, and the result view the team uses every day.',
+    image: '/site/team/product-lead.jpg',
+  },
+]
+
+export function PeoplePage() {
+  return (
+    <main className="people-page">
+      <section className="people-hero">
+        <div className="people-hero-copy">
+          <p suppressHydrationWarning className="site-kicker">The people</p>
+          <h1>
+            Vertrix
+            <span> is run by people who sit remote interviews.</span>
+          </h1>
+          <p suppressHydrationWarning className="site-lede">
+            The desk works because someone owns the schedule, someone takes the call, and someone keeps the stage
+            written down. Meet the leadership behind that loop.
+          </p>
+        </div>
+      </section>
+
+      <section className="people-ceo">
+        <figure className="people-ceo-photo">
+          <img src="/site/team/ceo.jpg" alt="Jun Park, Founder and Chief Executive Officer of Vertrix" />
+        </figure>
+        <div className="people-ceo-copy">
+          <p suppressHydrationWarning className="people-role">Founder &amp; Chief Executive Officer</p>
+          <h2>Jun Park</h2>
+          <p suppressHydrationWarning>
+            Jun built Vertrix for hiring teams that never share a room with the candidate. He leads the agency’s
+            direction: a prepared proxy on every remote call, a Monday calendar on two clocks, and a clear result from
+            intro through offer.
+          </p>
+          <p suppressHydrationWarning>
+            Before Vertrix, he spent years placing technical interviews across Europe and the US. The desk exists so
+            that work has one place to live.
+          </p>
+        </div>
+      </section>
+
+      <section className="people-roster">
+        <header className="people-roster-head">
+          <p suppressHydrationWarning className="site-kicker">Leadership</p>
+          <h2>The team around the desk</h2>
+        </header>
+        <div className="people-grid">
+          {LEADERSHIP.map((person) => (
+            <article key={person.name} className="people-card">
+              <img src={person.image} alt={`${person.name}, ${person.role}`} />
+              <div>
+                <h3>{person.name}</h3>
+                <p suppressHydrationWarning className="people-role">{person.role}</p>
+                <p suppressHydrationWarning>{person.focus}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="site-close">
+        <h2>Work with the people on the desk.</h2>
+        <Link className="site-cta site-cta-lg" href="/login">
+          Enter the desk
+        </Link>
+      </section>
+    </main>
+  )
+}
