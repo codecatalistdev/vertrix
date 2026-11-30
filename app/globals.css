@@ -496,7 +496,7 @@ a.btn { text-decoration: none; }
 }
 .month-chip.is-failed { opacity: 0.72; }
 .month-chip-time { flex: none; font-size: 11px; font-weight: 700; color: #0f766e; }
-.month-chip-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 700; }
+.month-chip-title { min-width: 0; white-space: normal; word-break: break-word; font-size: 12px; font-weight: 700; line-height: 1.25; }
 .cal-note {
   padding: 8px 16px;
   background: #f8f9fa;
@@ -642,15 +642,23 @@ a.btn { text-decoration: none; }
   border-radius: 4px;
   border: 0;
   text-align: left;
-  overflow: hidden;
+  overflow: visible;
   padding: 2px 6px 2px 8px;
   z-index: 3;
+  min-height: 34px;
   box-shadow: inset 3px 0 0 var(--event-color, #1a73e8);
 }
-.cal-event:hover { filter: saturate(1.05) brightness(0.98); }
+.cal-event:hover { filter: saturate(1.05) brightness(0.98); z-index: 6; }
 .cal-event.is-failed { opacity: 0.72; }
-.event-time, .event-meta { font-size: 11px; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.event-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.event-time, .event-meta { font-size: 11px; color: var(--ink-soft); white-space: nowrap; }
+.event-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: normal;
+  overflow: visible;
+  word-break: break-word;
+}
 .event-room {
   position: absolute;
   top: 2px;
